@@ -1,0 +1,552 @@
+.experience-card {
+  border: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border-left: 4px solid #007bff;
+  margin-bottom: 0;
+
+  &:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+  }
+}
+
+.clickable-card {
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 123, 255, 0.2);
+    border-left-color: #0056b3;
+  }
+
+  &:active {
+    transform: translateY(-1px);
+  }
+}
+
+.upvote-section {
+  position: relative;
+  z-index: 2;
+
+  .upvote-btn {
+    transition: all 0.2s ease;
+    border-width: 1px;
+    font-weight: 500;
+    padding: 4px 12px;
+    font-size: 0.875rem;
+    
+    &:hover {
+      background-color: rgba(0, 123, 255, 0.1);
+    }
+    
+    &:active {
+      background-color: rgba(0, 123, 255, 0.2);
+    }
+    
+    i {
+      font-size: 0.875rem;
+    }
+  }
+
+  .company-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #212529;
+    margin: 0;
+  }
+
+  .role-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .location-info {
+    font-size: 0.9rem;
+  }
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #6c757d;
+  margin-right: 8px;
+}
+
+.detail-item {
+  font-size: 0.9rem;
+  color: #6c757d;
+  display: inline-flex;
+  align-items: center;
+
+  i {
+    color: #007bff;
+  }
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 4px 8px;
+}
+
+.upvote-btn, .review-btn {
+  border-color: #007bff;
+  color: #007bff;
+  font-weight: 600;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: #007bff;
+    color: white;
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.upvote-btn {
+  .upvote-count {
+    background-color: #e9ecef;
+    color: #495057;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+}
+
+.review-btn {
+  border-color: #28a745;
+  color: #28a745;
+
+  &:hover {
+    background-color: #28a745;
+    color: white;
+  }
+}
+
+.delete-btn {
+  border-color: #dc3545;
+  color: #dc3545;
+  font-weight: 600;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: #dc3545;
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  i {
+    font-size: 0.875rem;
+  }
+}
+
+.admin-actions {
+  border-top: 1px solid #e9ecef;
+  padding-top: 10px;
+
+  .delete-btn {
+    animation: pulse-danger 2s infinite;
+  }
+}
+
+@keyframes pulse-danger {
+  0% {
+    box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(220, 53, 69, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 15px;
+
+  .stat-item {
+    text-align: center;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+
+    .stat-number {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #007bff;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: #6c757d;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  }
+}
+
+.actions-panel {
+  position: sticky;
+  top: 20px;
+}
+
+.tags {
+  .badge {
+    border: 1px solid #dee2e6;
+  }
+}
+
+.no-experiences {
+  padding: 60px 20px;
+
+  i {
+    opacity: 0.5;
+  }
+
+  h4, p {
+    margin: 0;
+  }
+
+  p {
+    font-size: 1.1rem;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .experience-card {
+    .row {
+      flex-direction: column;
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .actions-panel {
+      position: static;
+      text-align: center !important;
+      margin-top: 20px;
+    }
+  }
+
+  .applicant-info .row {
+    flex-direction: column;
+    gap: 8px !important;
+
+    .col-auto {
+      width: 100%;
+    }
+  }
+}
+
+// Coding questions preview styling
+.coding-questions-preview {
+  border-top: 1px solid #e9ecef;
+  padding-top: 15px;
+
+  .questions-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 10px;
+  }
+}
+
+.question-preview {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: #007bff;
+    background: #f0f8ff;
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.question-header-small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+
+  .question-num {
+    background: #007bff;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+}
+
+.diff-badge-small {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+
+  &.easy {
+    background: #28a745;
+    color: white;
+  }
+
+  &.medium {
+    background: #ffc107;
+    color: #212529;
+  }
+
+  &.hard {
+    background: #dc3545;
+    color: white;
+  }
+}
+
+.topic-badge-small {
+  background: #6c757d;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.status-badge-small {
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+
+  &.solved {
+    background: #d4edda;
+    color: #155724;
+  }
+
+  &.not-solved {
+    background: #f8d7da;
+    color: #721c24;
+  }
+}
+
+.question-text-preview {
+  font-size: 0.8rem;
+  color: #6c757d;
+  line-height: 1.4;
+}
+
+// Selection status styling
+.selection-status {
+  display: flex;
+  justify-content: center;
+
+  .status-badge-large {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    &.badge-success {
+      background: linear-gradient(135deg, #28a745, #20c997);
+      color: white;
+    }
+
+    &.badge-secondary {
+      background: linear-gradient(135deg, #dc3545, #c82333);
+      color: white;
+    }
+  }
+}
+
+// Review Box Styles
+.review-section {
+  background: #f8f9fa;
+  border-radius: 8px;
+  margin-top: 15px;
+  user-select: none;
+
+  .review-box {
+    .review-header {
+      .review-title {
+        color: #495057;
+        font-size: 0.9rem;
+        font-weight: 600;
+
+        i {
+          color: #ffc107;
+        }
+      }
+    }
+
+    .existing-reviews {
+      .review-item {
+        background: white;
+        border: 1px solid #e9ecef;
+        border-radius: 6px;
+        padding: 10px 12px;
+        margin-bottom: 8px;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        .review-content {
+          .review-text {
+            font-size: 0.85rem;
+            color: #212529;
+            line-height: 1.4;
+            margin-bottom: 6px;
+          }
+
+          .review-meta {
+            font-size: 0.75rem;
+            color: #6c757d;
+
+            i {
+              font-size: 0.7rem;
+            }
+
+            .mx-2 {
+              color: #adb5bd;
+            }
+          }
+        }
+      }
+    }
+
+    .add-review-form {
+      .review-input-group {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+
+        .review-input {
+          flex: 1;
+          border: 1px solid #ced4da;
+          border-radius: 6px;
+          padding: 8px 12px;
+          font-size: 0.85rem;
+          transition: border-color 0.2s ease;
+          background: white !important;
+          user-select: text;
+          min-height: 38px;
+
+          &:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+            background: white !important;
+          }
+
+          &::placeholder {
+            color: #6c757d;
+            font-style: italic;
+          }
+        }
+
+        .review-submit-btn {
+          padding: 6px 12px;
+          font-size: 0.8rem;
+          border-radius: 6px;
+          white-space: nowrap;
+          transition: all 0.2s ease;
+
+          &:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 6px rgba(0, 123, 255, 0.3);
+          }
+
+          &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+          }
+
+          i {
+            font-size: 0.7rem;
+          }
+        }
+      }
+
+      .review-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+
+        .btn {
+          font-size: 0.75rem;
+          padding: 4px 8px;
+          border-radius: 4px;
+          transition: all 0.2s ease;
+
+          &:hover {
+            transform: translateY(-1px);
+          }
+
+          i {
+            font-size: 0.7rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Responsive adjustments for review section
+@media (max-width: 768px) {
+  .review-section {
+    .review-box {
+      .add-review-form {
+        .review-input-group {
+          flex-direction: column;
+          align-items: stretch;
+
+          .review-input {
+            margin-bottom: 8px;
+          }
+
+          .review-submit-btn {
+            align-self: flex-start;
+          }
+        }
+
+        .review-actions {
+          flex-direction: column;
+          align-items: stretch;
+
+          .btn {
+            text-align: center;
+          }
+        }
+      }
+    }
+  }
+}
